@@ -791,14 +791,25 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語で西洋を表現</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(15,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(15,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k15-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k15-honbun">
         <div class="tl"><span class="hl amber" id="k15-bodaijuka">菩提樹下</span><span class="hl purple" id="k15-yakusuru">と訳するときは</span>、</div>
         <div class="tl"><span class="hl teal" id="k15-yuusei">幽静なる境</span><span class="hl purple" id="k15-narubeku">なるべく</span><span class="hl purple" id="k15-omowarure">思はるれど</span>、</div>
         <div class="tl">この<span class="hl teal" id="k15-taidou">大道髪の如き</span><span class="hl amber" id="k15-unter">ウンテル、デン、リンデン</span><span class="hl purple" id="k15-kite">に来て</span></div>
         <div class="tl"><span class="hl purple" id="k15-ryouhen">両辺なる</span><span class="hl amber" id="k15-ishidatami">石だたみの人道</span><span class="hl purple" id="k15-yuku">を行く</span></div>
         <div class="tl"><span class="hl teal" id="k15-kumigumi">隊々の士女</span>を<span class="hl coral" id="k15-miyo">見よ</span>。</div>
+      </div>
+      <div class="tategumi-wrap" id="k15-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="bodaijuka">菩提樹下</span><span class="kg">／</span><span class="kgw fz" data-c="yakusuru">と</span><span class="kg">／</span><span class="kgw" data-c="yakusuru">訳する</span><span class="kg">／</span><span class="kgw" data-c="yakusuru">とき</span><span class="kg">／</span><span class="kgw fz" data-c="yakusuru">は</span>、</div>
+        <div class="tl"><span class="kgw" data-c="yuusei">幽静なる</span><span class="kg">／</span><span class="kgw" data-c="yuusei">境</span><span class="kg">／</span><span class="kgw fz" data-c="narubeku">なる</span><span class="kg">／</span><span class="kgw fz" data-c="narubeku">べく</span><span class="kg">／</span><span class="kgw" data-c="omowarure">思は</span><span class="kg">／</span><span class="kgw fz" data-c="omowarure">るれ</span><span class="kg">／</span><span class="kgw fz" data-c="omowarure">ど</span>、</div>
+        <div class="tl"><span class="kgn">この</span><span class="kg">／</span><span class="kgw" data-c="taidou">大道</span><span class="kg">／</span><span class="kgw" data-c="taidou">髪</span><span class="kg">／</span><span class="kgw fz" data-c="taidou">の</span><span class="kg">／</span><span class="kgw fz" data-c="taidou">如き</span><span class="kg">／</span><span class="kgw" data-c="unter">ウンテル、デン、リンデン</span><span class="kg">／</span><span class="kgw fz" data-c="kite">に</span><span class="kg">／</span><span class="kgw" data-c="kite">来</span><span class="kg">／</span><span class="kgw fz" data-c="kite">て</span></div>
+        <div class="tl"><span class="kgw" data-c="ryouhen">両辺</span><span class="kg">／</span><span class="kgw fz" data-c="ryouhen">なる</span><span class="kg">／</span><span class="kgw" data-c="ishidatami">石だたみ</span><span class="kg">／</span><span class="kgw fz" data-c="ishidatami">の</span><span class="kg">／</span><span class="kgw" data-c="ishidatami">人道</span><span class="kg">／</span><span class="kgw fz" data-c="yuku">を</span><span class="kg">／</span><span class="kgw" data-c="yuku">行く</span></div>
+        <div class="tl"><span class="kgw" data-c="kumigumi">隊々</span><span class="kg">／</span><span class="kgw fz" data-c="kumigumi">の</span><span class="kg">／</span><span class="kgw" data-c="kumigumi">士女</span><span class="kg">／</span><span class="kgn fz">を</span><span class="kg">／</span><span class="kgw" data-c="miyo">見よ</span>。</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k15-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -828,14 +839,25 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(16,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(16,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k16-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k16-honbun">
         <div class="tl"><span class="hl teal" id="k16-mune">胸張り肩聳えたる士官の</span>、</div>
         <div class="tl">まだ<span class="hl amber" id="k16-wilhelm">維廉一世の</span><span class="hl purple" id="k16-nozomeru">街に臨める窓</span>に<span class="hl purple" id="k16-tamafu">倚り玉ふ</span><span class="hl purple" id="k16-koro">頃なりければ</span>、</div>
         <div class="tl"><span class="hl purple" id="k16-samazama">様々の色に飾り成したる</span><span class="hl teal" id="k16-reisou">礼装をなしたる</span>、</div>
         <div class="tl"><span class="hl teal" id="k16-otome">妍き少女の</span><span class="hl amber" id="k16-pari">巴里まねびの粧したる</span>、</div>
         <div class="tl"><span class="hl purple" id="k16-kare">彼も此も</span><span class="hl coral" id="k16-odoroka">目を驚かさぬはなき</span><span class="hl purple" id="k16-ni">に</span>、</div>
+      </div>
+      <div class="tategumi-wrap" id="k16-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="mune">胸</span><span class="kg">／</span><span class="kgw" data-c="mune">張り</span><span class="kg">／</span><span class="kgw" data-c="mune">肩</span><span class="kg">／</span><span class="kgw" data-c="mune">聳え</span><span class="kg">／</span><span class="kgw fz" data-c="mune">たる</span><span class="kg">／</span><span class="kgw" data-c="mune">士官</span><span class="kg">／</span><span class="kgw fz" data-c="mune">の</span>、</div>
+        <div class="tl"><span class="kgn">まだ</span><span class="kg">／</span><span class="kgw" data-c="wilhelm">維廉一世</span><span class="kg">／</span><span class="kgw fz" data-c="wilhelm">の</span><span class="kg">／</span><span class="kgw" data-c="nozomeru">街</span><span class="kg">／</span><span class="kgw fz" data-c="nozomeru">に</span><span class="kg">／</span><span class="kgw" data-c="nozomeru">臨め</span><span class="kg">／</span><span class="kgw fz" data-c="nozomeru">る</span><span class="kg">／</span><span class="kgw" data-c="nozomeru">窓</span><span class="kg">／</span><span class="kgn fz">に</span><span class="kg">／</span><span class="kgw" data-c="tamafu">倚り</span><span class="kg">／</span><span class="kgw" data-c="tamafu">玉ふ</span><span class="kg">／</span><span class="kgw" data-c="koro">頃</span><span class="kg">／</span><span class="kgw fz" data-c="koro">なり</span><span class="kg">／</span><span class="kgw fz" data-c="koro">けれ</span><span class="kg">／</span><span class="kgw fz" data-c="koro">ば</span>、</div>
+        <div class="tl"><span class="kgw" data-c="samazama">様々</span><span class="kg">／</span><span class="kgw fz" data-c="samazama">の</span><span class="kg">／</span><span class="kgw" data-c="samazama">色</span><span class="kg">／</span><span class="kgw fz" data-c="samazama">に</span><span class="kg">／</span><span class="kgw" data-c="samazama">飾り成し</span><span class="kg">／</span><span class="kgw fz" data-c="samazama">たる</span><span class="kg">／</span><span class="kgw" data-c="reisou">礼装</span><span class="kg">／</span><span class="kgw fz" data-c="reisou">を</span><span class="kg">／</span><span class="kgw" data-c="reisou">なし</span><span class="kg">／</span><span class="kgw fz" data-c="reisou">たる</span>、</div>
+        <div class="tl"><span class="kgw" data-c="otome">妍き</span><span class="kg">／</span><span class="kgw" data-c="otome">少女</span><span class="kg">／</span><span class="kgw fz" data-c="otome">の</span><span class="kg">／</span><span class="kgw" data-c="pari">巴里</span><span class="kg">／</span><span class="kgw" data-c="pari">まねび</span><span class="kg">／</span><span class="kgw fz" data-c="pari">の</span><span class="kg">／</span><span class="kgw" data-c="pari">粧し</span><span class="kg">／</span><span class="kgw fz" data-c="pari">たる</span>、</div>
+        <div class="tl"><span class="kgw" data-c="kare">彼</span><span class="kg">／</span><span class="kgw fz" data-c="kare">も</span><span class="kg">／</span><span class="kgw" data-c="kare">此</span><span class="kg">／</span><span class="kgw fz" data-c="kare">も</span><span class="kg">／</span><span class="kgw" data-c="odoroka">目</span><span class="kg">／</span><span class="kgw fz" data-c="odoroka">を</span><span class="kg">／</span><span class="kgw" data-c="odoroka">驚かさ</span><span class="kg">／</span><span class="kgw fz" data-c="odoroka">ぬ</span><span class="kg">／</span><span class="kgw fz" data-c="odoroka">は</span><span class="kg">／</span><span class="kgw" data-c="odoroka">なき</span><span class="kg">／</span><span class="kgw fz" data-c="ni">に</span>、</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k16-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -864,9 +886,13 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(17,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(17,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k17-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k17-honbun">
         <div class="tl"><span class="hl teal" id="k17-shado">車道の土瀝青の上を</span><span class="hl purple" id="k17-otomo">音もせで走るいろいろの馬車</span>、</div>
         <div class="tl"><span class="hl teal" id="k17-rouko">雲に聳ゆる楼閣の</span><span class="hl purple" id="k17-tobegire">少しとぎれたる処には</span>、</div>
         <div class="tl"><span class="hl coral" id="k17-yudachi">晴れたる空に夕立の音を聞かせて</span><span class="hl purple" id="k17-fukii">漲り落つる噴井の水</span>、</div>
@@ -874,6 +900,15 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
         <div class="tl"><span class="hl teal" id="k17-ukabi">半天に浮び出でたる</span><span class="hl amber" id="k17-shinjo">凱旋塔の神女の像</span>、</div>
         <div class="tl">この<span class="hl coral" id="k17-amata">許多の景物</span><span class="hl amber" id="k17-mokushou">目睫の間に聚まりたれば</span>、</div>
         <div class="tl"><span class="hl purple" id="k17-hajimete">始めてここに来しものの</span><span class="hl coral" id="k17-ousetsu">応接に遑なきも宜なり</span>。</div>
+      </div>
+      <div class="tategumi-wrap" id="k17-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="shado">車道</span><span class="kg">／</span><span class="kgw fz" data-c="shado">の</span><span class="kg">／</span><span class="kgw" data-c="shado">土瀝青</span><span class="kg">／</span><span class="kgw fz" data-c="shado">の</span><span class="kg">／</span><span class="kgw" data-c="shado">上</span><span class="kg">／</span><span class="kgw fz" data-c="shado">を</span><span class="kg">／</span><span class="kgw" data-c="otomo">音</span><span class="kg">／</span><span class="kgw fz" data-c="otomo">も</span><span class="kg">／</span><span class="kgw" data-c="otomo">せ</span><span class="kg">／</span><span class="kgw fz" data-c="otomo">で</span><span class="kg">／</span><span class="kgw" data-c="otomo">走る</span><span class="kg">／</span><span class="kgw" data-c="otomo">いろいろ</span><span class="kg">／</span><span class="kgw fz" data-c="otomo">の</span><span class="kg">／</span><span class="kgw" data-c="otomo">馬車</span>、</div>
+        <div class="tl"><span class="kgw" data-c="rouko">雲</span><span class="kg">／</span><span class="kgw fz" data-c="rouko">に</span><span class="kg">／</span><span class="kgw" data-c="rouko">聳ゆる</span><span class="kg">／</span><span class="kgw" data-c="rouko">楼閣</span><span class="kg">／</span><span class="kgw fz" data-c="rouko">の</span><span class="kg">／</span><span class="kgw" data-c="tobegire">少し</span><span class="kg">／</span><span class="kgw" data-c="tobegire">とぎれ</span><span class="kg">／</span><span class="kgw fz" data-c="tobegire">たる</span><span class="kg">／</span><span class="kgw" data-c="tobegire">処</span><span class="kg">／</span><span class="kgw fz" data-c="tobegire">に</span><span class="kg">／</span><span class="kgw fz" data-c="tobegire">は</span>、</div>
+        <div class="tl"><span class="kgw" data-c="yudachi">晴れ</span><span class="kg">／</span><span class="kgw fz" data-c="yudachi">たる</span><span class="kg">／</span><span class="kgw" data-c="yudachi">空</span><span class="kg">／</span><span class="kgw fz" data-c="yudachi">に</span><span class="kg">／</span><span class="kgw" data-c="yudachi">夕立</span><span class="kg">／</span><span class="kgw fz" data-c="yudachi">の</span><span class="kg">／</span><span class="kgw" data-c="yudachi">音</span><span class="kg">／</span><span class="kgw fz" data-c="yudachi">を</span><span class="kg">／</span><span class="kgw" data-c="yudachi">聞か</span><span class="kg">／</span><span class="kgw fz" data-c="yudachi">せ</span><span class="kg">／</span><span class="kgw fz" data-c="yudachi">て</span><span class="kg">／</span><span class="kgw" data-c="fukii">漲り</span><span class="kg">／</span><span class="kgw" data-c="fukii">落つる</span><span class="kg">／</span><span class="kgw" data-c="fukii">噴井</span><span class="kg">／</span><span class="kgw fz" data-c="fukii">の</span><span class="kg">／</span><span class="kgw" data-c="fukii">水</span>、</div>
+        <div class="tl"><span class="kgw" data-c="branden">遠く</span><span class="kg">／</span><span class="kgw" data-c="branden">望め</span><span class="kg">／</span><span class="kgw fz" data-c="branden">ば</span><span class="kg">／</span><span class="kgw" data-c="branden">ブランデンブルク門</span><span class="kg">／</span><span class="kgw fz" data-c="branden">を</span><span class="kg">／</span><span class="kgw" data-c="branden">隔て</span><span class="kg">／</span><span class="kgw fz" data-c="branden">て</span><span class="kg">／</span><span class="kgw" data-c="saikawa">緑樹</span><span class="kg">／</span><span class="kgw" data-c="saikawa">枝</span><span class="kg">／</span><span class="kgw fz" data-c="saikawa">を</span><span class="kg">／</span><span class="kgw" data-c="saikawa">さし交はし</span><span class="kg">／</span><span class="kgw fz" data-c="saikawa">たる</span><span class="kg">／</span><span class="kgw" data-c="saikawa">中</span><span class="kg">／</span><span class="kgw fz" data-c="saikawa">より</span>、</div>
+        <div class="tl"><span class="kgw" data-c="ukabi">半天</span><span class="kg">／</span><span class="kgw fz" data-c="ukabi">に</span><span class="kg">／</span><span class="kgw" data-c="ukabi">浮び出で</span><span class="kg">／</span><span class="kgw fz" data-c="ukabi">たる</span><span class="kg">／</span><span class="kgw" data-c="shinjo">凱旋塔</span><span class="kg">／</span><span class="kgw fz" data-c="shinjo">の</span><span class="kg">／</span><span class="kgw" data-c="shinjo">神女</span><span class="kg">／</span><span class="kgw fz" data-c="shinjo">の</span><span class="kg">／</span><span class="kgw" data-c="shinjo">像</span>、</div>
+        <div class="tl"><span class="kgn">この</span><span class="kg">／</span><span class="kgw" data-c="amata">許多</span><span class="kg">／</span><span class="kgw fz" data-c="amata">の</span><span class="kg">／</span><span class="kgw" data-c="amata">景物</span><span class="kg">／</span><span class="kgw" data-c="mokushou">目睫</span><span class="kg">／</span><span class="kgw fz" data-c="mokushou">の</span><span class="kg">／</span><span class="kgw" data-c="mokushou">間</span><span class="kg">／</span><span class="kgw fz" data-c="mokushou">に</span><span class="kg">／</span><span class="kgw" data-c="mokushou">聚まり</span><span class="kg">／</span><span class="kgw fz" data-c="mokushou">たれ</span><span class="kg">／</span><span class="kgw fz" data-c="mokushou">ば</span>、</div>
+        <div class="tl"><span class="kgw" data-c="hajimete">始めて</span><span class="kg">／</span><span class="kgw" data-c="hajimete">ここ</span><span class="kg">／</span><span class="kgw fz" data-c="hajimete">に</span><span class="kg">／</span><span class="kgw" data-c="hajimete">来</span><span class="kg">／</span><span class="kgw fz" data-c="hajimete">し</span><span class="kg">／</span><span class="kgw" data-c="hajimete">もの</span><span class="kg">／</span><span class="kgw fz" data-c="hajimete">の</span><span class="kg">／</span><span class="kgw" data-c="ousetsu">応接</span><span class="kg">／</span><span class="kgw fz" data-c="ousetsu">に</span><span class="kg">／</span><span class="kgw" data-c="ousetsu">遑</span><span class="kg">／</span><span class="kgw" data-c="ousetsu">なき</span><span class="kg">／</span><span class="kgw fz" data-c="ousetsu">も</span><span class="kg">／</span><span class="kgw" data-c="ousetsu">宜なり</span>。</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k17-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -903,15 +938,27 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(18,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(18,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k18-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k18-honbun">
         <div class="tl"><span class="hl purple" id="k18-saredo">されど我胸には</span><span class="hl purple" id="k18-tatohi">縦ひいかなる境に</span><span class="hl purple" id="k18-asobi">遊びても</span>、</div>
         <div class="tl"><span class="hl amber" id="k18-adanaru">あだなる美観に</span><span class="hl purple" id="k18-woba">心をば</span><span class="hl coral" id="k18-saji">動さじの誓ありて</span>、</div>
         <div class="tl"><span class="hl teal" id="k18-tsune">つねに我を襲ふ</span><span class="hl amber" id="k18-gaibutsu">外物を</span><span class="hl coral" id="k18-todome">遮り留めたりき</span>。</div>
         <div class="tl"><span class="hl teal" id="k18-reisaku">余が鈴索を引き鳴らして謁を通じ</span>、</div>
         <div class="tl"><span class="hl amber" id="k18-shokai">おほやけの紹介状を出だして東来の意を告げし</span>、</div>
         <div class="tl"><span class="hl amber" id="k18-puroshia">普魯西の官員は</span>、<span class="hl teal" id="k18-kokoroyoku">皆快く余を迎へ</span>、</div>
+      </div>
+      <div class="tategumi-wrap" id="k18-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="saredo">されど</span><span class="kg">／</span><span class="kgw" data-c="saredo">我</span><span class="kg">／</span><span class="kgw" data-c="saredo">胸</span><span class="kg">／</span><span class="kgw fz" data-c="saredo">に</span><span class="kg">／</span><span class="kgw fz" data-c="saredo">は</span><span class="kg">／</span><span class="kgw" data-c="tatohi">縦ひ</span><span class="kg">／</span><span class="kgw" data-c="tatohi">いかなる</span><span class="kg">／</span><span class="kgw" data-c="tatohi">境</span><span class="kg">／</span><span class="kgw fz" data-c="tatohi">に</span><span class="kg">／</span><span class="kgw" data-c="asobi">遊び</span><span class="kg">／</span><span class="kgw fz" data-c="asobi">ても</span>、</div>
+        <div class="tl"><span class="kgw" data-c="adanaru">あだなる</span><span class="kg">／</span><span class="kgw" data-c="adanaru">美観</span><span class="kg">／</span><span class="kgw fz" data-c="adanaru">に</span><span class="kg">／</span><span class="kgw" data-c="woba">心</span><span class="kg">／</span><span class="kgw fz" data-c="woba">をば</span><span class="kg">／</span><span class="kgw" data-c="saji">動さ</span><span class="kg">／</span><span class="kgw fz" data-c="saji">じ</span><span class="kg">／</span><span class="kgw fz" data-c="saji">の</span><span class="kg">／</span><span class="kgw" data-c="saji">誓</span><span class="kg">／</span><span class="kgw" data-c="saji">あり</span><span class="kg">／</span><span class="kgw fz" data-c="saji">て</span>、</div>
+        <div class="tl"><span class="kgw" data-c="tsune">つねに</span><span class="kg">／</span><span class="kgw" data-c="tsune">我</span><span class="kg">／</span><span class="kgw fz" data-c="tsune">を</span><span class="kg">／</span><span class="kgw" data-c="tsune">襲ふ</span><span class="kg">／</span><span class="kgw" data-c="gaibutsu">外物</span><span class="kg">／</span><span class="kgw fz" data-c="gaibutsu">を</span><span class="kg">／</span><span class="kgw" data-c="todome">遮り留め</span><span class="kg">／</span><span class="kgw fz" data-c="todome">たり</span><span class="kg">／</span><span class="kgw fz" data-c="todome">き</span>。</div>
+        <div class="tl"><span class="kgw" data-c="reisaku">余</span><span class="kg">／</span><span class="kgw fz" data-c="reisaku">が</span><span class="kg">／</span><span class="kgw" data-c="reisaku">鈴索</span><span class="kg">／</span><span class="kgw fz" data-c="reisaku">を</span><span class="kg">／</span><span class="kgw" data-c="reisaku">引き鳴らし</span><span class="kg">／</span><span class="kgw fz" data-c="reisaku">て</span><span class="kg">／</span><span class="kgw" data-c="reisaku">謁</span><span class="kg">／</span><span class="kgw fz" data-c="reisaku">を</span><span class="kg">／</span><span class="kgw" data-c="reisaku">通じ</span>、</div>
+        <div class="tl"><span class="kgw" data-c="shokai">おほやけ</span><span class="kg">／</span><span class="kgw fz" data-c="shokai">の</span><span class="kg">／</span><span class="kgw" data-c="shokai">紹介状</span><span class="kg">／</span><span class="kgw fz" data-c="shokai">を</span><span class="kg">／</span><span class="kgw" data-c="shokai">出だし</span><span class="kg">／</span><span class="kgw fz" data-c="shokai">て</span><span class="kg">／</span><span class="kgw" data-c="shokai">東来</span><span class="kg">／</span><span class="kgw fz" data-c="shokai">の</span><span class="kg">／</span><span class="kgw" data-c="shokai">意</span><span class="kg">／</span><span class="kgw fz" data-c="shokai">を</span><span class="kg">／</span><span class="kgw" data-c="shokai">告げ</span><span class="kg">／</span><span class="kgw fz" data-c="shokai">し</span>、</div>
+        <div class="tl"><span class="kgw" data-c="puroshia">普魯西</span><span class="kg">／</span><span class="kgw fz" data-c="puroshia">の</span><span class="kg">／</span><span class="kgw" data-c="puroshia">官員</span><span class="kg">／</span><span class="kgw fz" data-c="puroshia">は</span>、<span class="kgw" data-c="kokoroyoku">皆</span><span class="kg">／</span><span class="kgw" data-c="kokoroyoku">快く</span><span class="kg">／</span><span class="kgw" data-c="kokoroyoku">余</span><span class="kg">／</span><span class="kgw fz" data-c="kokoroyoku">を</span><span class="kg">／</span><span class="kgw" data-c="kokoroyoku">迎へ</span>、</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k18-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -940,15 +987,27 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(19,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(19,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k19-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k19-honbun">
         <div class="tl"><span class="hl purple" id="k19-dani">公使館よりの手つゞきだに</span><span class="hl purple" id="k19-mashikaba">事なく済みたらましかば</span>、</div>
         <div class="tl"><span class="hl purple" id="k19-nanigoto">何事にもあれ</span>、<span class="hl coral" id="k19-yakushi">教へもし伝へもせむと約しき</span>。</div>
         <div class="tl"><span class="hl coral" id="k19-ureshiki">喜ばしきは</span>、<span class="hl purple" id="k19-furusato">わが故里にて</span>、</div>
         <div class="tl"><span class="hl amber" id="k19-gakubishi">独逸、仏蘭西の語を学びしことなり</span>。</div>
         <div class="tl"><span class="hl teal" id="k19-karera">彼等は始めて余を見しとき</span>、</div>
         <div class="tl"><span class="hl purple" id="k19-izuku">いづくにていつの間にかくは</span><span class="hl purple" id="k19-emitsuru">学び得つると</span><span class="hl coral" id="k19-towanu">問はぬことなかりき</span>。</div>
+      </div>
+      <div class="tategumi-wrap" id="k19-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="dani">公使館</span><span class="kg">／</span><span class="kgw fz" data-c="dani">より</span><span class="kg">／</span><span class="kgw fz" data-c="dani">の</span><span class="kg">／</span><span class="kgw" data-c="dani">手つゞき</span><span class="kg">／</span><span class="kgw fz" data-c="dani">だに</span><span class="kg">／</span><span class="kgw" data-c="mashikaba">事</span><span class="kg">／</span><span class="kgw" data-c="mashikaba">なく</span><span class="kg">／</span><span class="kgw" data-c="mashikaba">済み</span><span class="kg">／</span><span class="kgw fz" data-c="mashikaba">たら</span><span class="kg">／</span><span class="kgw fz" data-c="mashikaba">ましか</span><span class="kg">／</span><span class="kgw fz" data-c="mashikaba">ば</span>、</div>
+        <div class="tl"><span class="kgw" data-c="nanigoto">何事</span><span class="kg">／</span><span class="kgw fz" data-c="nanigoto">に</span><span class="kg">／</span><span class="kgw fz" data-c="nanigoto">も</span><span class="kg">／</span><span class="kgw" data-c="nanigoto">あれ</span>、<span class="kgw" data-c="yakushi">教へ</span><span class="kg">／</span><span class="kgw fz" data-c="yakushi">も</span><span class="kg">／</span><span class="kgw" data-c="yakushi">し</span><span class="kg">／</span><span class="kgw" data-c="yakushi">伝へ</span><span class="kg">／</span><span class="kgw fz" data-c="yakushi">も</span><span class="kg">／</span><span class="kgw" data-c="yakushi">せ</span><span class="kg">／</span><span class="kgw fz" data-c="yakushi">む</span><span class="kg">／</span><span class="kgw fz" data-c="yakushi">と</span><span class="kg">／</span><span class="kgw" data-c="yakushi">約し</span><span class="kg">／</span><span class="kgw fz" data-c="yakushi">き</span>。</div>
+        <div class="tl"><span class="kgw" data-c="ureshiki">喜ばしき</span><span class="kg">／</span><span class="kgw fz" data-c="ureshiki">は</span>、<span class="kgw" data-c="furusato">わが</span><span class="kg">／</span><span class="kgw" data-c="furusato">故里</span><span class="kg">／</span><span class="kgw fz" data-c="furusato">にて</span>、</div>
+        <div class="tl"><span class="kgw" data-c="gakubishi">独逸</span>、<span class="kgw" data-c="gakubishi">仏蘭西</span><span class="kg">／</span><span class="kgw fz" data-c="gakubishi">の</span><span class="kg">／</span><span class="kgw" data-c="gakubishi">語</span><span class="kg">／</span><span class="kgw fz" data-c="gakubishi">を</span><span class="kg">／</span><span class="kgw" data-c="gakubishi">学び</span><span class="kg">／</span><span class="kgw fz" data-c="gakubishi">し</span><span class="kg">／</span><span class="kgw" data-c="gakubishi">こと</span><span class="kg">／</span><span class="kgw fz" data-c="gakubishi">なり</span>。</div>
+        <div class="tl"><span class="kgw" data-c="karera">彼等</span><span class="kg">／</span><span class="kgw fz" data-c="karera">は</span><span class="kg">／</span><span class="kgw" data-c="karera">始めて</span><span class="kg">／</span><span class="kgw" data-c="karera">余</span><span class="kg">／</span><span class="kgw fz" data-c="karera">を</span><span class="kg">／</span><span class="kgw" data-c="karera">見</span><span class="kg">／</span><span class="kgw fz" data-c="karera">し</span><span class="kg">／</span><span class="kgw" data-c="karera">とき</span>、</div>
+        <div class="tl"><span class="kgw" data-c="izuku">いづく</span><span class="kg">／</span><span class="kgw fz" data-c="izuku">にて</span><span class="kg">／</span><span class="kgw" data-c="izuku">いつ</span><span class="kg">／</span><span class="kgw fz" data-c="izuku">の</span><span class="kg">／</span><span class="kgw" data-c="izuku">間</span><span class="kg">／</span><span class="kgw fz" data-c="izuku">に</span><span class="kg">／</span><span class="kgw" data-c="izuku">かく</span><span class="kg">／</span><span class="kgw fz" data-c="izuku">は</span><span class="kg">／</span><span class="kgw" data-c="emitsuru">学び</span><span class="kg">／</span><span class="kgw" data-c="emitsuru">得</span><span class="kg">／</span><span class="kgw fz" data-c="emitsuru">つる</span><span class="kg">／</span><span class="kgw fz" data-c="emitsuru">と</span><span class="kg">／</span><span class="kgw" data-c="towanu">問は</span><span class="kg">／</span><span class="kgw fz" data-c="towanu">ぬ</span><span class="kg">／</span><span class="kgw" data-c="towanu">こと</span><span class="kg">／</span><span class="kgw" data-c="towanu">なかり</span><span class="kg">／</span><span class="kgw fz" data-c="towanu">き</span>。</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k19-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -975,15 +1034,27 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(20,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(20,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k20-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k20-honbun">
         <div class="tl"><span class="hl purple" id="k20-sate">さて</span><span class="hl teal" id="k20-kanji">官事の暇ある</span><span class="hl purple" id="k20-goto">ごとに</span>、</div>
         <div class="tl"><span class="hl purple" id="k20-kanete">かねて</span><span class="hl purple" id="k20-yurushi">おほやけの許をば</span><span class="hl purple" id="k20-etari">得たりければ</span>、</div>
         <div class="tl"><span class="hl teal" id="k20-tokoro">ところの大学に入りて</span><span class="hl purple" id="k20-osame">政治学を修めむと</span>、</div>
         <div class="tl"><span class="hl purple" id="k20-nawo">名を簿冊に</span><span class="hl purple" id="k20-sasetsu">記させつ</span>。</div>
         <div class="tl"><span class="hl purple" id="k20-tsuki">ひと月ふた月と過す程に</span>、</div>
         <div class="tl"><span class="hl teal" id="k20-uchi">おほやけの打合せも済みて</span>、</div>
+      </div>
+      <div class="tategumi-wrap" id="k20-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="sate">さて</span><span class="kg">／</span><span class="kgw" data-c="kanji">官事</span><span class="kg">／</span><span class="kgw fz" data-c="kanji">の</span><span class="kg">／</span><span class="kgw" data-c="kanji">暇</span><span class="kg">／</span><span class="kgw" data-c="kanji">ある</span><span class="kg">／</span><span class="kgw fz" data-c="goto">ごとに</span>、</div>
+        <div class="tl"><span class="kgw" data-c="kanete">かねて</span><span class="kg">／</span><span class="kgw" data-c="yurushi">おほやけ</span><span class="kg">／</span><span class="kgw fz" data-c="yurushi">の</span><span class="kg">／</span><span class="kgw" data-c="yurushi">許</span><span class="kg">／</span><span class="kgw fz" data-c="yurushi">をば</span><span class="kg">／</span><span class="kgw" data-c="etari">得</span><span class="kg">／</span><span class="kgw fz" data-c="etari">たり</span><span class="kg">／</span><span class="kgw fz" data-c="etari">けれ</span><span class="kg">／</span><span class="kgw fz" data-c="etari">ば</span>、</div>
+        <div class="tl"><span class="kgw" data-c="tokoro">ところ</span><span class="kg">／</span><span class="kgw fz" data-c="tokoro">の</span><span class="kg">／</span><span class="kgw" data-c="tokoro">大学</span><span class="kg">／</span><span class="kgw fz" data-c="tokoro">に</span><span class="kg">／</span><span class="kgw" data-c="tokoro">入り</span><span class="kg">／</span><span class="kgw fz" data-c="tokoro">て</span><span class="kg">／</span><span class="kgw" data-c="osame">政治学</span><span class="kg">／</span><span class="kgw fz" data-c="osame">を</span><span class="kg">／</span><span class="kgw" data-c="osame">修め</span><span class="kg">／</span><span class="kgw fz" data-c="osame">む</span><span class="kg">／</span><span class="kgw fz" data-c="osame">と</span>、</div>
+        <div class="tl"><span class="kgw" data-c="nawo">名</span><span class="kg">／</span><span class="kgw fz" data-c="nawo">を</span><span class="kg">／</span><span class="kgw" data-c="nawo">簿冊</span><span class="kg">／</span><span class="kgw fz" data-c="nawo">に</span><span class="kg">／</span><span class="kgw" data-c="sasetsu">記さ</span><span class="kg">／</span><span class="kgw fz" data-c="sasetsu">せ</span><span class="kg">／</span><span class="kgw fz" data-c="sasetsu">つ</span>。</div>
+        <div class="tl"><span class="kgw" data-c="tsuki">ひと月</span><span class="kg">／</span><span class="kgw" data-c="tsuki">ふた月</span><span class="kg">／</span><span class="kgw fz" data-c="tsuki">と</span><span class="kg">／</span><span class="kgw" data-c="tsuki">過す</span><span class="kg">／</span><span class="kgw" data-c="tsuki">程</span><span class="kg">／</span><span class="kgw fz" data-c="tsuki">に</span>、</div>
+        <div class="tl"><span class="kgw" data-c="uchi">おほやけ</span><span class="kg">／</span><span class="kgw fz" data-c="uchi">の</span><span class="kg">／</span><span class="kgw" data-c="uchi">打合せ</span><span class="kg">／</span><span class="kgw fz" data-c="uchi">も</span><span class="kg">／</span><span class="kgw" data-c="uchi">済み</span><span class="kg">／</span><span class="kgw fz" data-c="uchi">て</span>、</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k20-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -1011,15 +1082,27 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(21,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(21,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k21-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k21-honbun">
         <div class="tl"><span class="hl teal" id="k21-torishirabe">取調も次第に</span><span class="hl purple" id="k21-hakadori">捗り行けば</span>、</div>
         <div class="tl"><span class="hl purple" id="k21-isogu">急ぐことをば</span><span class="hl amber" id="k21-hokoku">報告書に作りて送り</span>、</div>
         <div class="tl"><span class="hl purple" id="k21-saranu">さらぬをば</span><span class="hl teal" id="k21-utsushi">写し留めて</span>、</div>
         <div class="tl"><span class="hl purple" id="k21-tsuini">つひには</span><span class="hl purple" id="k21-ikumaki">幾巻をか</span><span class="hl purple" id="k21-nashikemu">なしけむ</span>。</div>
         <div class="tl"><span class="hl purple" id="k21-daigaku">大学のかたにては</span>、</div>
         <div class="tl"><span class="hl purple" id="k21-osanaki">穉き心に</span><span class="hl purple" id="k21-omohi">思ひ計りしが如く</span>、</div>
+      </div>
+      <div class="tategumi-wrap" id="k21-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="torishirabe">取調</span><span class="kg">／</span><span class="kgw fz" data-c="torishirabe">も</span><span class="kg">／</span><span class="kgw" data-c="torishirabe">次第</span><span class="kg">／</span><span class="kgw fz" data-c="torishirabe">に</span><span class="kg">／</span><span class="kgw" data-c="hakadori">捗り</span><span class="kg">／</span><span class="kgw" data-c="hakadori">行け</span><span class="kg">／</span><span class="kgw fz" data-c="hakadori">ば</span>、</div>
+        <div class="tl"><span class="kgw" data-c="isogu">急ぐ</span><span class="kg">／</span><span class="kgw" data-c="isogu">こと</span><span class="kg">／</span><span class="kgw fz" data-c="isogu">をば</span><span class="kg">／</span><span class="kgw" data-c="hokoku">報告書</span><span class="kg">／</span><span class="kgw fz" data-c="hokoku">に</span><span class="kg">／</span><span class="kgw" data-c="hokoku">作り</span><span class="kg">／</span><span class="kgw fz" data-c="hokoku">て</span><span class="kg">／</span><span class="kgw" data-c="hokoku">送り</span>、</div>
+        <div class="tl"><span class="kgw" data-c="saranu">さら</span><span class="kg">／</span><span class="kgw fz" data-c="saranu">ぬ</span><span class="kg">／</span><span class="kgw fz" data-c="saranu">をば</span><span class="kg">／</span><span class="kgw" data-c="utsushi">写し</span><span class="kg">／</span><span class="kgw" data-c="utsushi">留め</span><span class="kg">／</span><span class="kgw fz" data-c="utsushi">て</span>、</div>
+        <div class="tl"><span class="kgw" data-c="tsuini">つひに</span><span class="kg">／</span><span class="kgw fz" data-c="tsuini">は</span><span class="kg">／</span><span class="kgw" data-c="ikumaki">幾巻</span><span class="kg">／</span><span class="kgw fz" data-c="ikumaki">を</span><span class="kg">／</span><span class="kgw fz" data-c="ikumaki">か</span><span class="kg">／</span><span class="kgw" data-c="nashikemu">なし</span><span class="kg">／</span><span class="kgw fz" data-c="nashikemu">けむ</span>。</div>
+        <div class="tl"><span class="kgw" data-c="daigaku">大学</span><span class="kg">／</span><span class="kgw fz" data-c="daigaku">の</span><span class="kg">／</span><span class="kgw" data-c="daigaku">かた</span><span class="kg">／</span><span class="kgw fz" data-c="daigaku">にて</span><span class="kg">／</span><span class="kgw fz" data-c="daigaku">は</span>、</div>
+        <div class="tl"><span class="kgw" data-c="osanaki">穉き</span><span class="kg">／</span><span class="kgw" data-c="osanaki">心</span><span class="kg">／</span><span class="kgw fz" data-c="osanaki">に</span><span class="kg">／</span><span class="kgw" data-c="omohi">思ひ計り</span><span class="kg">／</span><span class="kgw fz" data-c="omohi">し</span><span class="kg">／</span><span class="kgw fz" data-c="omohi">が</span><span class="kg">／</span><span class="kgw fz" data-c="omohi">如く</span>、</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k21-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -1047,15 +1130,27 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(22,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(22,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k22-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k22-honbun">
         <div class="tl"><span class="hl amber" id="k22-tokka">政治家になるべき特科の</span><span class="hl purple" id="k22-arubeu">あるべうもあらず</span>、</div>
         <div class="tl"><span class="hl purple" id="k22-korekare">此か彼かと</span><span class="hl purple" id="k22-nagara">心迷ひながらも</span>、</div>
         <div class="tl"><span class="hl amber" id="k22-hoka">二三の法家の講筵に列る</span><span class="hl purple" id="k22-kotoni">ことにおもひ定めて</span>、</div>
-        <div class="tl"><span class="hl amber" id="k22-shakin">謝金を収め</span><span class="hl purple" id="k22-kiki">往きて聴きつ</span>。</div>
+        <div class="tl"><span class="hl amber" id="k22-shakin">謝金を収め</span>、<span class="hl purple" id="k22-kiki">往きて聴きつ</span>。</div>
         <div class="tl"><span class="hl purple" id="k22-kakute">かくて三年ばかりは</span><span class="hl teal" id="k22-yume">夢の如くにたちしが</span>、</div>
         <div class="tl"><span class="hl purple" id="k22-tokiku">時来れば</span><span class="hl purple" id="k22-tsutsumi">包みても包みがたきは</span><span class="hl coral" id="k22-kosho">人の好尚なるらむ</span>、</div>
+      </div>
+      <div class="tategumi-wrap" id="k22-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="tokka">政治家</span><span class="kg">／</span><span class="kgw fz" data-c="tokka">に</span><span class="kg">／</span><span class="kgw" data-c="tokka">なる</span><span class="kg">／</span><span class="kgw fz" data-c="tokka">べき</span><span class="kg">／</span><span class="kgw" data-c="tokka">特科</span><span class="kg">／</span><span class="kgw fz" data-c="tokka">の</span><span class="kg">／</span><span class="kgw" data-c="arubeu">ある</span><span class="kg">／</span><span class="kgw fz" data-c="arubeu">べう</span><span class="kg">／</span><span class="kgw fz" data-c="arubeu">も</span><span class="kg">／</span><span class="kgw" data-c="arubeu">あら</span><span class="kg">／</span><span class="kgw fz" data-c="arubeu">ず</span>、</div>
+        <div class="tl"><span class="kgw" data-c="korekare">此</span><span class="kg">／</span><span class="kgw fz" data-c="korekare">か</span><span class="kg">／</span><span class="kgw" data-c="korekare">彼</span><span class="kg">／</span><span class="kgw fz" data-c="korekare">か</span><span class="kg">／</span><span class="kgw fz" data-c="korekare">と</span><span class="kg">／</span><span class="kgw" data-c="nagara">心</span><span class="kg">／</span><span class="kgw" data-c="nagara">迷ひ</span><span class="kg">／</span><span class="kgw fz" data-c="nagara">ながら</span><span class="kg">／</span><span class="kgw fz" data-c="nagara">も</span>、</div>
+        <div class="tl"><span class="kgw" data-c="hoka">二三</span><span class="kg">／</span><span class="kgw fz" data-c="hoka">の</span><span class="kg">／</span><span class="kgw" data-c="hoka">法家</span><span class="kg">／</span><span class="kgw fz" data-c="hoka">の</span><span class="kg">／</span><span class="kgw" data-c="hoka">講筵</span><span class="kg">／</span><span class="kgw fz" data-c="hoka">に</span><span class="kg">／</span><span class="kgw" data-c="hoka">列る</span><span class="kg">／</span><span class="kgw" data-c="kotoni">こと</span><span class="kg">／</span><span class="kgw fz" data-c="kotoni">に</span><span class="kg">／</span><span class="kgw" data-c="kotoni">おもひ定め</span><span class="kg">／</span><span class="kgw fz" data-c="kotoni">て</span>、</div>
+        <div class="tl"><span class="kgw" data-c="shakin">謝金</span><span class="kg">／</span><span class="kgw fz" data-c="shakin">を</span><span class="kg">／</span><span class="kgw" data-c="shakin">収め</span>、<span class="kgw" data-c="kiki">往き</span><span class="kg">／</span><span class="kgw fz" data-c="kiki">て</span><span class="kg">／</span><span class="kgw" data-c="kiki">聴き</span><span class="kg">／</span><span class="kgw fz" data-c="kiki">つ</span>。</div>
+        <div class="tl"><span class="kgw" data-c="kakute">かくて</span><span class="kg">／</span><span class="kgw" data-c="kakute">三年</span><span class="kg">／</span><span class="kgw fz" data-c="kakute">ばかり</span><span class="kg">／</span><span class="kgw fz" data-c="kakute">は</span><span class="kg">／</span><span class="kgw" data-c="yume">夢</span><span class="kg">／</span><span class="kgw fz" data-c="yume">の</span><span class="kg">／</span><span class="kgw fz" data-c="yume">如く</span><span class="kg">／</span><span class="kgw fz" data-c="yume">に</span><span class="kg">／</span><span class="kgw" data-c="yume">たち</span><span class="kg">／</span><span class="kgw fz" data-c="yume">し</span><span class="kg">／</span><span class="kgw fz" data-c="yume">が</span>、</div>
+        <div class="tl"><span class="kgw" data-c="tokiku">時</span><span class="kg">／</span><span class="kgw" data-c="tokiku">来れ</span><span class="kg">／</span><span class="kgw fz" data-c="tokiku">ば</span><span class="kg">／</span><span class="kgw" data-c="tsutsumi">包み</span><span class="kg">／</span><span class="kgw fz" data-c="tsutsumi">ても</span><span class="kg">／</span><span class="kgw" data-c="tsutsumi">包み</span><span class="kg">／</span><span class="kgw" data-c="tsutsumi">がたき</span><span class="kg">／</span><span class="kgw fz" data-c="tsutsumi">は</span><span class="kg">／</span><span class="kgw" data-c="kosho">人</span><span class="kg">／</span><span class="kgw fz" data-c="kosho">の</span><span class="kg">／</span><span class="kgw" data-c="kosho">好尚</span><span class="kg">／</span><span class="kgw fz" data-c="kosho">なる</span><span class="kg">／</span><span class="kgw fz" data-c="kosho">らむ</span>、</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k22-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -1084,15 +1179,27 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(23,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(23,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k23-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k23-honbun">
         <div class="tl"><span class="hl purple" id="k23-yo">余は</span><span class="hl teal" id="k23-oya">父の遺言を守り、母の教に従ひ</span>、</div>
         <div class="tl"><span class="hl purple" id="k23-shindo">人の神童なりなど褒むるが</span><span class="hl purple" id="k23-ureshisa">嬉しさに</span><span class="hl purple" id="k23-okotarazu">怠らず学びし時より</span>、</div>
         <div class="tl"><span class="hl purple" id="k23-kancho">官長の善き働き手を得たりと奨ますが</span><span class="hl purple" id="k23-yorokobashisa">喜ばしさにたゆみなく</span><span class="hl purple" id="k23-tsutome">勤めし時まで</span>、</div>
         <div class="tl"><span class="hl amber" id="k23-shodo">ただ所動的、器械的の人物になりて</span><span class="hl coral" id="k23-satora">自ら悟らざりしが</span>、</div>
         <div class="tl"><span class="hl teal" id="k23-ima">今二十五歳になりて</span>、</div>
         <div class="tl"><span class="hl amber" id="k23-hisashiku">既に久しくこの自由なる大学の風に</span><span class="hl purple" id="k23-atari">当りたればにや</span>、</div>
+      </div>
+      <div class="tategumi-wrap" id="k23-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="yo">余</span><span class="kg">／</span><span class="kgw fz" data-c="yo">は</span><span class="kg">／</span><span class="kgw" data-c="oya">父</span><span class="kg">／</span><span class="kgw fz" data-c="oya">の</span><span class="kg">／</span><span class="kgw" data-c="oya">遺言</span><span class="kg">／</span><span class="kgw fz" data-c="oya">を</span><span class="kg">／</span><span class="kgw" data-c="oya">守り</span>、<span class="kgw" data-c="oya">母</span><span class="kg">／</span><span class="kgw fz" data-c="oya">の</span><span class="kg">／</span><span class="kgw" data-c="oya">教</span><span class="kg">／</span><span class="kgw fz" data-c="oya">に</span><span class="kg">／</span><span class="kgw" data-c="oya">従ひ</span>、</div>
+        <div class="tl"><span class="kgw" data-c="shindo">人</span><span class="kg">／</span><span class="kgw fz" data-c="shindo">の</span><span class="kg">／</span><span class="kgw" data-c="shindo">神童</span><span class="kg">／</span><span class="kgw fz" data-c="shindo">なり</span><span class="kg">／</span><span class="kgw fz" data-c="shindo">など</span><span class="kg">／</span><span class="kgw" data-c="shindo">褒むる</span><span class="kg">／</span><span class="kgw fz" data-c="shindo">が</span><span class="kg">／</span><span class="kgw" data-c="ureshisa">嬉しさ</span><span class="kg">／</span><span class="kgw fz" data-c="ureshisa">に</span><span class="kg">／</span><span class="kgw" data-c="okotarazu">怠ら</span><span class="kg">／</span><span class="kgw fz" data-c="okotarazu">ず</span><span class="kg">／</span><span class="kgw" data-c="okotarazu">学び</span><span class="kg">／</span><span class="kgw fz" data-c="okotarazu">し</span><span class="kg">／</span><span class="kgw" data-c="okotarazu">時</span><span class="kg">／</span><span class="kgw fz" data-c="okotarazu">より</span>、</div>
+        <div class="tl"><span class="kgw" data-c="kancho">官長</span><span class="kg">／</span><span class="kgw fz" data-c="kancho">の</span><span class="kg">／</span><span class="kgw" data-c="kancho">善き</span><span class="kg">／</span><span class="kgw" data-c="kancho">働き手</span><span class="kg">／</span><span class="kgw fz" data-c="kancho">を</span><span class="kg">／</span><span class="kgw" data-c="kancho">得</span><span class="kg">／</span><span class="kgw fz" data-c="kancho">たり</span><span class="kg">／</span><span class="kgw fz" data-c="kancho">と</span><span class="kg">／</span><span class="kgw" data-c="kancho">奨ます</span><span class="kg">／</span><span class="kgw fz" data-c="kancho">が</span><span class="kg">／</span><span class="kgw" data-c="yorokobashisa">喜ばしさ</span><span class="kg">／</span><span class="kgw fz" data-c="yorokobashisa">に</span><span class="kg">／</span><span class="kgw" data-c="yorokobashisa">たゆみなく</span><span class="kg">／</span><span class="kgw" data-c="tsutome">勤め</span><span class="kg">／</span><span class="kgw fz" data-c="tsutome">し</span><span class="kg">／</span><span class="kgw" data-c="tsutome">時</span><span class="kg">／</span><span class="kgw fz" data-c="tsutome">まで</span>、</div>
+        <div class="tl"><span class="kgw" data-c="shodo">ただ</span><span class="kg">／</span><span class="kgw" data-c="shodo">所動的</span>、<span class="kgw" data-c="shodo">器械的</span><span class="kg">／</span><span class="kgw fz" data-c="shodo">の</span><span class="kg">／</span><span class="kgw" data-c="shodo">人物</span><span class="kg">／</span><span class="kgw fz" data-c="shodo">に</span><span class="kg">／</span><span class="kgw" data-c="shodo">なり</span><span class="kg">／</span><span class="kgw fz" data-c="shodo">て</span><span class="kg">／</span><span class="kgw" data-c="satora">自ら</span><span class="kg">／</span><span class="kgw" data-c="satora">悟ら</span><span class="kg">／</span><span class="kgw fz" data-c="satora">ざり</span><span class="kg">／</span><span class="kgw fz" data-c="satora">し</span><span class="kg">／</span><span class="kgw fz" data-c="satora">が</span>、</div>
+        <div class="tl"><span class="kgw" data-c="ima">今</span><span class="kg">／</span><span class="kgw" data-c="ima">二十五歳</span><span class="kg">／</span><span class="kgw fz" data-c="ima">に</span><span class="kg">／</span><span class="kgw" data-c="ima">なり</span><span class="kg">／</span><span class="kgw fz" data-c="ima">て</span>、</div>
+        <div class="tl"><span class="kgw" data-c="hisashiku">既に</span><span class="kg">／</span><span class="kgw" data-c="hisashiku">久しく</span><span class="kg">／</span><span class="kgw" data-c="hisashiku">この</span><span class="kg">／</span><span class="kgw" data-c="hisashiku">自由なる</span><span class="kg">／</span><span class="kgw" data-c="hisashiku">大学</span><span class="kg">／</span><span class="kgw fz" data-c="hisashiku">の</span><span class="kg">／</span><span class="kgw" data-c="hisashiku">風</span><span class="kg">／</span><span class="kgw fz" data-c="hisashiku">に</span><span class="kg">／</span><span class="kgw" data-c="atari">当り</span><span class="kg">／</span><span class="kgw fz" data-c="atari">たれ</span><span class="kg">／</span><span class="kgw fz" data-c="atari">ば</span><span class="kg">／</span><span class="kgw fz" data-c="atari">に</span><span class="kg">／</span><span class="kgw fz" data-c="atari">や</span>、</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k23-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -1121,15 +1228,27 @@ table.ichiran td.t-cross { color: #888; font-size: 11px; }
       <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>感情の見せ場</span>
       <span class="legend-item"><span class="legend-dot" style="background:#BA7517;"></span>漢語・西洋・歴史</span>
     </div>
-    <div class="hint">色のついた言葉をクリックすると右に解説が出ます</div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setViewN(24,'honbun',this)">本文</button>
+      <button class="view-btn" onclick="setViewN(24,'kugiri',this)">単語に区切る</button>
+    </div>
+    <div class="hint" id="k24-hint">色のついた言葉をクリックすると右に解説が出ます</div>
     <div class="top-area">
-      <div class="tategumi-wrap">
+      <div class="tategumi-wrap" id="k24-honbun">
         <div class="tl"><span class="hl teal" id="k24-kokoro">心の中なにとなく</span><span class="hl coral" id="k24-odayaka">妥ならず</span>、</div>
         <div class="tl"><span class="hl purple" id="k24-okubuka">奥深く潜みたりしまことの我は</span>、</div>
         <div class="tl"><span class="hl purple" id="k24-yauyau">やうやう表にあらはれて</span>、</div>
         <div class="tl"><span class="hl coral" id="k24-kinou">きのふまでの我ならぬ我を</span><span class="hl coral" id="k24-semuru">攻むるに似たり</span>。</div>
         <div class="tl"><span class="hl purple" id="k24-yo">余は我身の今の世に雄飛すべき政治家になるにも宜しからず</span>、</div>
         <div class="tl"><span class="hl amber" id="k24-hosei">また善く法典を諳じて獄を断ずる法律家になるにも</span><span class="hl purple" id="k24-fusawa">ふさはしからざるを</span><span class="hl coral" id="k24-satori">悟りたりと思ひぬ</span>。</div>
+      </div>
+      <div class="tategumi-wrap" id="k24-kugiri" style="display:none;">
+        <div class="tl"><span class="kgw" data-c="kokoro">心</span><span class="kg">／</span><span class="kgw fz" data-c="kokoro">の</span><span class="kg">／</span><span class="kgw" data-c="kokoro">中</span><span class="kg">／</span><span class="kgw" data-c="kokoro">なに</span><span class="kg">／</span><span class="kgw fz" data-c="kokoro">と</span><span class="kg">／</span><span class="kgw" data-c="kokoro">なく</span><span class="kg">／</span><span class="kgw" data-c="odayaka">妥なら</span><span class="kg">／</span><span class="kgw fz" data-c="odayaka">ず</span>、</div>
+        <div class="tl"><span class="kgw" data-c="okubuka">奥深く</span><span class="kg">／</span><span class="kgw" data-c="okubuka">潜み</span><span class="kg">／</span><span class="kgw fz" data-c="okubuka">たり</span><span class="kg">／</span><span class="kgw fz" data-c="okubuka">し</span><span class="kg">／</span><span class="kgw" data-c="okubuka">まこと</span><span class="kg">／</span><span class="kgw fz" data-c="okubuka">の</span><span class="kg">／</span><span class="kgw" data-c="okubuka">我</span><span class="kg">／</span><span class="kgw fz" data-c="okubuka">は</span>、</div>
+        <div class="tl"><span class="kgw" data-c="yauyau">やうやう</span><span class="kg">／</span><span class="kgw" data-c="yauyau">表</span><span class="kg">／</span><span class="kgw fz" data-c="yauyau">に</span><span class="kg">／</span><span class="kgw" data-c="yauyau">あらはれ</span><span class="kg">／</span><span class="kgw fz" data-c="yauyau">て</span>、</div>
+        <div class="tl"><span class="kgw" data-c="kinou">きのふ</span><span class="kg">／</span><span class="kgw fz" data-c="kinou">まで</span><span class="kg">／</span><span class="kgw fz" data-c="kinou">の</span><span class="kg">／</span><span class="kgw" data-c="kinou">我</span><span class="kg">／</span><span class="kgw fz" data-c="kinou">なら</span><span class="kg">／</span><span class="kgw fz" data-c="kinou">ぬ</span><span class="kg">／</span><span class="kgw" data-c="kinou">我</span><span class="kg">／</span><span class="kgw fz" data-c="kinou">を</span><span class="kg">／</span><span class="kgw" data-c="semuru">攻むる</span><span class="kg">／</span><span class="kgw fz" data-c="semuru">に</span><span class="kg">／</span><span class="kgw" data-c="semuru">似</span><span class="kg">／</span><span class="kgw fz" data-c="semuru">たり</span>。</div>
+        <div class="tl"><span class="kgw" data-c="yo">余</span><span class="kg">／</span><span class="kgw fz" data-c="yo">は</span><span class="kg">／</span><span class="kgw" data-c="yo">我身</span><span class="kg">／</span><span class="kgw fz" data-c="yo">の</span><span class="kg">／</span><span class="kgw" data-c="yo">今</span><span class="kg">／</span><span class="kgw fz" data-c="yo">の</span><span class="kg">／</span><span class="kgw" data-c="yo">世</span><span class="kg">／</span><span class="kgw fz" data-c="yo">に</span><span class="kg">／</span><span class="kgw" data-c="yo">雄飛す</span><span class="kg">／</span><span class="kgw fz" data-c="yo">べき</span><span class="kg">／</span><span class="kgw" data-c="yo">政治家</span><span class="kg">／</span><span class="kgw fz" data-c="yo">に</span><span class="kg">／</span><span class="kgw" data-c="yo">なる</span><span class="kg">／</span><span class="kgw fz" data-c="yo">に</span><span class="kg">／</span><span class="kgw fz" data-c="yo">も</span><span class="kg">／</span><span class="kgw" data-c="yo">宜しから</span><span class="kg">／</span><span class="kgw fz" data-c="yo">ず</span>、</div>
+        <div class="tl"><span class="kgw" data-c="hosei">また</span><span class="kg">／</span><span class="kgw" data-c="hosei">善く</span><span class="kg">／</span><span class="kgw" data-c="hosei">法典</span><span class="kg">／</span><span class="kgw fz" data-c="hosei">を</span><span class="kg">／</span><span class="kgw" data-c="hosei">諳じ</span><span class="kg">／</span><span class="kgw fz" data-c="hosei">て</span><span class="kg">／</span><span class="kgw" data-c="hosei">獄</span><span class="kg">／</span><span class="kgw fz" data-c="hosei">を</span><span class="kg">／</span><span class="kgw" data-c="hosei">断ずる</span><span class="kg">／</span><span class="kgw" data-c="hosei">法律家</span><span class="kg">／</span><span class="kgw fz" data-c="hosei">に</span><span class="kg">／</span><span class="kgw" data-c="hosei">なる</span><span class="kg">／</span><span class="kgw fz" data-c="hosei">に</span><span class="kg">／</span><span class="kgw fz" data-c="hosei">も</span><span class="kg">／</span><span class="kgw" data-c="fusawa">ふさはしから</span><span class="kg">／</span><span class="kgw fz" data-c="fusawa">ざる</span><span class="kg">／</span><span class="kgw fz" data-c="fusawa">を</span><span class="kg">／</span><span class="kgw" data-c="satori">悟り</span><span class="kg">／</span><span class="kgw fz" data-c="satori">たり</span><span class="kg">／</span><span class="kgw fz" data-c="satori">と</span><span class="kg">／</span><span class="kgw" data-c="satori">思ひ</span><span class="kg">／</span><span class="kgw fz" data-c="satori">ぬ</span>。</div>
       </div>
       <div class="panel-area">
         <div class="empty-state" id="k24-empty">色のついた言葉をクリックすると<br>ここに解説が表示されます</div>
@@ -2541,6 +2660,20 @@ function setView14(mode, btn) {
     hint.textContent = '色のついた言葉をクリックすると右に解説が出ます';
   }
 }
+function setViewN(n, mode, btn) {
+  document.querySelectorAll('#kai' + n + ' .view-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var h = document.getElementById('k' + n + '-honbun');
+  var k = document.getElementById('k' + n + '-kugiri');
+  var hint = document.getElementById('k' + n + '-hint');
+  if (mode === 'kugiri') {
+    h.style.display = 'none'; k.style.display = 'flex';
+    hint.innerHTML = '「／」が単語の切れめです。語をクリックすると右に解説が出ます。<span style="color:#3C3489;">紫の語</span>が付属語（助詞・助動詞）、黒が自立語。';
+  } else {
+    h.style.display = 'flex'; k.style.display = 'none';
+    hint.textContent = '色のついた言葉をクリックすると右に解説が出ます';
+  }
+}
 function switchTab(id, btn) {
   document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
   document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
@@ -2595,6 +2728,29 @@ function switchTab(id, btn) {
       });
     });
   })();
+
+  // 第15〜24回：区切り表示の語をクリックしても同じカードを開く
+  [15, 16, 17, 18, 19, 20, 21, 22, 23, 24].forEach(function(n) {
+    var p = 'k' + n;
+    var list = groups[p] || [];
+    document.querySelectorAll('#' + p + '-kugiri .kgw').forEach(function(w) {
+      var key = w.getAttribute('data-c');
+      if (!key) return;
+      w.addEventListener('click', function() {
+        var empty = document.getElementById(p + '-empty');
+        if (empty) empty.style.display = 'none';
+        list.forEach(function(k) {
+          var c = document.getElementById(p + '-card-' + k); if (c) c.style.display = 'none';
+          var h = document.getElementById(p + '-' + k); if (h) h.classList.remove('active');
+        });
+        document.querySelectorAll('#' + p + '-kugiri .kgw').forEach(function(x) { x.classList.remove('active'); });
+        var card = document.getElementById(p + '-card-' + key);
+        if (card) card.style.display = 'block';
+        w.classList.add('active');
+        var hl = document.getElementById(p + '-' + key); if (hl) hl.classList.add('active');
+      });
+    });
+  });
 
   Object.keys(groups).forEach(function(prefix) {
     groups[prefix].forEach(function(key) {
